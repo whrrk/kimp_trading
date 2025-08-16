@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kimp Trade v25.05.01</title>
+  <style>
+    :root{
+      --bg:#0b0f14;--panel:#121821;--muted:#98a2b3;--text:#e5e7eb;--accent:#6ea8fe;--accent2:#8b5cf6;--chip:#1f2937;--ok:#34d399;--warn:#f59e0b;--danger:#ef4444;--border:#1f2a37;
+      --radius:14px;--radius-sm:10px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0a0e13,#0c141d);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Apple Color Emoji,Noto Color Emoji,Apple SD Gothic Neo,Noto Sans KR,sans-serif;color:var(--text)}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);background:rgba(18,24,33,.8);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(110,168,254,.35)}
+    .title{font-weight:700;letter-spacing:.2px}
+    .version{color:var(--muted);font-size:12px}
+
+    .wrap{max-width:1200px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .panel h3{margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.2px;color:#cbd5e1}
+    .sub{color:var(--muted);font-size:12px;margin-left:8px}
+
+    .grid{display:grid;gap:12px}
+    .grid.cols-2{grid-template-columns:1fr 1fr}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-5{grid-template-columns:repeat(5,1fr)}
+    .row{display:flex;gap:10px}
+
+    label{display:block;font-size:12px;color:#a3aab6;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0f1620;color:var(--text);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#334155;box-shadow:0 0 0 3px rgba(110,168,254,.2)}
+    textarea{min-height:120px;resize:vertical}
+
+    .chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--border);padding:6px 10px;border-radius:999px;color:#cbd5e1;font-size:12px}
+
+    .btn{appearance:none;border:none;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(110,168,254,.35);transition:transform .05s ease}
+    .btn:active{transform:translateY(1px)}
+    .btn.ghost{background:#0f1620;color:#cbd5e1;border:1px solid var(--border);box-shadow:none}
+    .btn.warn{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap}
+    .progress{height:10px;border-radius:999px;background:#0f1620;border:1px solid var(--border);overflow:hidden}
+    .progress > i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+    .switch{display:inline-grid;grid-template-columns:40px auto;align-items:center;gap:10px}
+    .toggle{position:relative;width:40px;height:22px;border-radius:999px;background:#0f1620;border:1px solid var(--border);cursor:pointer}
+    .toggle:before{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#475569;transition:left .15s ease}
+    input[type=checkbox].t:checked + .toggle{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent}
+    input[type=checkbox].t:checked + .toggle:before{left:20px;background:white}
+
+    .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1620;border:1px solid var(--border);border-radius:8px;padding:2px 6px;color:#cbd5e1}
+    .stat{background:#0f1620;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+    .stat .v{font-weight:800;font-size:18px}
+    .muted{color:var(--muted)}
+
+    footer{max-width:1200px;margin:24px auto 40px;padding:0 16px;color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="title">Crypto Auto Trader</div>
+        <div class="version">Launcher v25.07.01 · 재구성된 UI (코드 미연결)</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <span class="chip">WISE.COM 환율</span>
+      <span class="chip">거래소: <strong>업비트 · 바이비트</strong></span>
+      <button class="btn ghost">설정 저장</button>
+      <button class="btn">자동매매 시작</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 좌측: 로그/거래소 입력 -->
+    <section class="panel">
+      <h3>트레이딩 내역 <span class="sub">실시간 로그</span></h3>
+      <textarea placeholder="여기에 트레이딩 로그가 출력됩니다 (샘플 UI)"></textarea>
+
+      <div class="grid cols-2" style="margin-top:14px">
+        <div>
+          <h3>업비트</h3>
+          <div class="grid">
+            <div><label>보유 원화</label><input placeholder="0" inputmode="decimal" /></div>
+            <div><label>BTC 수량</label><input placeholder="0.0000" inputmode="decimal" /></div>
+            <div class="row">
+              <div style="flex:1"><label>제1 매도가</label><input placeholder="0" /></div>
+              <div style="flex:1"><label>제1 매수가</label><input placeholder="0" /></div>
+            </div>
+            <div class="row">
+              <button class="btn ghost" style="flex:1">시세 갱신</button>
+              <button class="btn warn" style="flex:1">즉시 매도</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>바이비트</h3>
+          <div class="grid">
+            <div><label>USDT 잔고</label><input placeholder="0" /></div>
+            <div><label>숏 포지션 수량</label><input placeholder="0" /></div>
+            <div><label>숏 청산 가격</label><input placeholder="0" /></div>
+            <div class="row">
+              <div style="flex:1"><label>BTC 현재가(USD)</label><input placeholder="0" /></div>
+              <div style="flex:1"><label>레버리지</label><select><option>5x</option><option selected>10x</option><option>20x</option></select></div>
+            </div>
+            <div class="row">
+              <button class="btn ghost" style="flex:1">포지션 동기화</button>
+              <button class="btn" style="flex:1">헷지 신규 오픈</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-3" style="margin-top:16px">
+        <div class="stat"><div class="muted">전일 평균 김프</div><div class="v">1.38%</div></div>
+        <div class="stat"><div class="muted">현재 평균 김프</div><div class="v">0.88%</div></div>
+        <div class="stat"><div class="muted">환율(원/달러)</div><div class="v">1,351.20</div></div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="muted" style="margin-bottom:6px">진행률</div>
+        <div class="progress"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 우측: 자산 현황 / 전략 설정 -->
+    <section class="panel">
+      <h3>총자산 현황 출력 <span class="sub">자동매매 시작 후 5분 주기</span></h3>
+      <textarea placeholder="총자산 및 중간 현황 출력 (샘플 텍스트)"></textarea>
+
+      <div class="grid cols-3" style="margin-top:12px">
+        <div class="stat"><div class="muted">업비트</div><div class="v">₩ 568,361,960</div></div>
+        <div class="stat"><div class="muted">바이비트</div><div class="v">$ 27,091.731</div></div>
+        <div class="stat"><div class="muted">합계(한화)</div><div class="v">₩ 563,336,210</div></div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:16px">
+        <div class="panel" style="padding:12px">
+          <h3>김프매매 (일반) 목표 설정</h3>
+          <div class="grid cols-2">
+            <div>
+              <label>전원 김프</label>
+              <input placeholder="예: 0.80%" />
+            </div>
+            <div>
+              <label>전원 상태</label>
+              <select><option>대기</option><option selected>진행</option></select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label class="switch"><input type="checkbox" class="t" checked><span class="toggle"></span>구간 분할 매수</label>
+          </div>
+          <div class="grid cols-5" style="margin-top:12px">
+            <div>
+              <label>1차</label>
+              <input placeholder="수량" />
+              <input placeholder="진입 김프" style="margin-top:6px" />
+            </div>
+            <div>
+              <label>2차</label>
+              <input placeholder="수량" />
+              <input placeholder="진입 김프" style="margin-top:6px" />
+            </div>
+            <div>
+              <label>3차</label>
+              <input placeholder="수량" />
+              <input placeholder="진입 김프" style="margin-top:6px" />
+            </div>
+            <div>
+              <label>4차</label>
+              <input placeholder="수량" />
+              <input placeholder="진입 김프" style="margin-top:6px" />
+            </div>
+            <div>
+              <label>5차</label>
+              <input placeholder="수량" />
+              <input placeholder="진입 김프" style="margin-top:6px" />
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" style="flex:1">분할 자동매매 시작</button>
+            <button class="btn ghost" style="flex:1">목표값 초기화</button>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:12px">
+          <h3>진입/탈출 조건 (경향)</h3>
+          <div class="grid cols-3">
+            <div><label>분할 수량</label><input placeholder="예: 5" /></div>
+            <div><label>진입 김프</label><input placeholder="예: 0.6%" /></div>
+            <div><label>탈출 김프</label><input placeholder="예: 0.2%" /></div>
+          </div>
+          <div class="grid cols-3" style="margin-top:10px">
+            <div><label>손절 (%)</label><input placeholder="예: -0.8%" /></div>
+            <div><label>환율 슬리피지</label><input placeholder="예: 0.1%" /></div>
+            <div><label>스프레드 버퍼</label><input placeholder="예: 0.05%" /></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <label class="switch"><input type="checkbox" class="t"><span class="toggle"></span>상승 돌파 사용</label>
+            <label class="switch"><input type="checkbox" class="t" checked><span class="toggle"></span>진입 평균가 대비</label>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" style="flex:1">조건 적용</button>
+            <button class="btn ghost" style="flex:1">초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px;justify-content:space-between">
+        <div class="row" style="gap:8px">
+          <span class="chip">즉진단위 <span class="kbd">0.01개</span></span>
+          <span class="chip">로그 레벨 <span class="kbd">INFO</span></span>
+        </div>
+        <div class="row" style="gap:8px">
+          <button class="btn ghost">자산현황 바로 출력</button>
+          <button class="btn warn">비상 정지</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

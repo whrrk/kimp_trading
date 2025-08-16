@@ -1,0 +1,25 @@
+// pseudocode (installer-like stub)
+int WINAPI WinMain(...) {
+  char selfPath[MAX_PATH];
+  GetModuleFileNameA(NULL, selfPath, MAX_PATH);
+
+  // 1) PE 헤더/섹션 읽어 overlay 위치 계산
+  Overlay overlay = FindOverlay(selfPath);
+
+  // 2) TEMP 폴더에 쓰기
+  char tempDir[MAX_PATH];
+  GetTempPathA(MAX_PATH, tempDir);
+  char payloadPath[MAX_PATH];
+  PathCombineA(payloadPath, tempDir, "payload.bin");
+  WriteFile(payloadPath, overlay.bytes, overlay.size);
+
+  // 3) 만약 내장 포맷 식별되면(7z/zip/cab 등) 풀기
+  //    - 외부 7z.dll or 내장 디컴프레서 호출
+  //    - 또는 임시 폴더에 EXE 덤프 후 ShellExecute
+  //    - ADVAPI32: 필요 시 레지스트리 키 생성/확인
+
+  // 4) 설치 실행 및 종료 처리
+  ShellExecuteA(NULL, "open", payloadPath, NULL, tempDir, SW_SHOWNORMAL);
+  // Wait / Cleanup as needed
+  return 0;
+}
